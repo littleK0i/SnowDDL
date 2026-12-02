@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.75.0] - 2026-12-02
+
+- Added `COPY = (GRANTS)` for `FUNCTION` and `PROCEDURE` create or replace statements. All functions and procedures will be re-created after update due to short hash mismatch.
+
 ## [0.74.2] - 2026-11-25
 
 - Added `CORTEX_AGENT` object type for grants.

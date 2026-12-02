@@ -222,6 +222,8 @@ class FunctionResolver(AbstractSchemaObjectResolver):
                 },
             )
 
+        query.append_nl("COPY = (GRANTS)")
+
         if bp.body:
             query.append_nl(
                 "AS {body}",

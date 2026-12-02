@@ -200,6 +200,8 @@ class ProcedureResolver(AbstractSchemaObjectResolver):
                 },
             )
 
+        query.append_nl("COPY = (GRANTS)")
+
         if bp.is_execute_as_caller:
             query.append_nl("EXECUTE AS CALLER")
 
