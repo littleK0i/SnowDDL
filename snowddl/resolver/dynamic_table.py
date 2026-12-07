@@ -285,6 +285,14 @@ class DynamicTableResolver(AbstractSchemaObjectResolver):
             },
         )
 
+        if bp.initialization_warehouse:
+            query.append_nl(
+                "INITIALIZATION_WAREHOUSE = {initialization_warehouse:i}",
+                {
+                    "initialization_warehouse": bp.initialization_warehouse,
+                },
+            )
+
         if bp.refresh_mode:
             query.append_nl(
                 "REFRESH_MODE = {refresh_mode}",
@@ -325,6 +333,7 @@ class DynamicTableResolver(AbstractSchemaObjectResolver):
                 },
             )
 
+        query.append_nl("COPY = (GRANTS)")
         query.append_nl("AS")
         query.append_nl(bp.text)
 

@@ -163,6 +163,7 @@ class DynamicTableBlueprint(SchemaObjectBlueprint, DependsOnMixin):
     scheduler: str = "ENABLE"
     target_lag: Optional[str] = None
     warehouse: AccountObjectIdent
+    initialization_warehouse: Optional[AccountObjectIdent] = None
     refresh_mode: Optional[str] = None
     initialize: Optional[str] = None
     cluster_by: Optional[List[str]] = None

@@ -45,6 +45,9 @@ dynamic_table_json_schema = {
         "warehouse": {
             "type": "string",
         },
+        "initialization_warehouse": {
+            "type": "string",
+        },
         "refresh_mode": {
             "type": "string",
         },
@@ -216,6 +219,7 @@ class DynamicTableParser(AbstractParser):
             scheduler=f.params.get("scheduler").upper() if f.params.get("scheduler") else "ENABLE",
             target_lag=self.normalise_target_lag(f.params.get("target_lag")),
             warehouse=AccountObjectIdent(self.env_prefix, f.params["warehouse"]),
+            initialization_warehouse=AccountObjectIdent(self.env_prefix, f.params["initialization_warehouse"]) if f.params.get("initialization_warehouse") else None,
             refresh_mode=f.params.get("refresh_mode").upper() if f.params.get("refresh_mode") else None,
             initialize=f.params.get("initialize").upper() if f.params.get("initialize") else None,
             cluster_by=f.params.get("cluster_by"),
